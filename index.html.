@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087a45">
+<title>Toko at talamidz_01</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f5f2;color:#222}
+header{background:#087a45;color:white;padding:22px 18px;border-radius:0 0 20px 20px}
+header h2{margin:0 0 8px}
+main{padding:16px}
+.balance{background:#fff;padding:18px;border-radius:15px;margin-bottom:18px;box-shadow:0 2px 8px #ddd}
+.balance strong{font-size:25px;color:#087a45}
+h3{margin-top:22px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:white;padding:14px;border-radius:14px;box-shadow:0 2px 6px #ddd}
+.item .emoji{font-size:38px}
+.item p{margin:7px 0}
+.price{color:#087a45;font-weight:bold}
+button{border:0;background:#087a45;color:white;padding:11px;border-radius:9px;font-weight:bold}
+.item button{width:100%;margin-top:8px}
+.cart{background:white;padding:15px;border-radius:14px;margin-top:18px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>🛒 Toko at talamidz_01</h2>
+<p>Belanja mudah untuk santri</p>
+</header>
+<main>
+<div class="balance">
+<p>Saldo Santri</p>
+<strong id="saldo">Rp 100.000</strong>
+<p>Selamat datang di toko santri!</p>
+</div>
+
+<h3>📦 Katalog Produk</h3>
+<div class="products" id="products"></div>
+
+<div class="cart">
+<h3>🛍️ Keranjang Belanja</h3>
+<div id="keranjang">Belum ada barang.</div>
+<h3 id="total">Total: Rp 0</h3>
+<button onclick="checkout()">Buat Pesanan</button>
+</div>
+</main>
+<footer>
+Toko at talamidz_01<br>
+Aplikasi Toko Santri
+</footer>
+<script>
+const barang=[
+{nama:"Air Mineral",harga:3000,emoji:"💧"},
+{nama:"Mie Instan",harga:3500,emoji:"🍜"},
+{nama:"Roti",harga:5000,emoji:"🍞"},
+{nama:"Buku Tulis",harga:4000,emoji:"📓"},
+{nama:"Pulpen",harga:2500,emoji:"🖊️"},
+{nama:"Snack",harga:2000,emoji:"🍪"}
+];
+let cart=[];
+let saldo=100000;
+const rupiah=n=>"Rp "+n.toLocaleString("id-ID");
+
+function tampil(){
+document.getElementById("products").innerHTML=barang.map((b,i)=>`
+<div class="item">
+<div class="emoji">${b.emoji}</div>
+<b>${b.nama}</b>
+<p class="price">${rupiah(b.harga)}</p>
+<button onclick="tambah(${i})">+ Keranjang</button>
+</div>`).join("");
+}
+function tambah(i){
+cart.push(barang[i]);
+renderCart();
+}
+function renderCart(){
+let total=cart.reduce((s,b)=>s+b.harga,0);
+document.getElementById("keranjang").innerHTML=cart.length?
+cart.map(b=>b.emoji+" "+b.nama+" - "+rupiah(b.harga)).join("<br>"):
+"Belum ada barang.";
+document.getElementById("total").innerText="Total: "+rupiah(total);
+}
+function checkout(){
+if(!cart.length){alert("Keranjang masih kosong");return;}
+let total=cart.reduce((s,b)=>s+b.harga,0);
+if(total>saldo){alert("Saldo tidak cukup");return;}
+if(confirm("Konfirmasi pesanan "+rupiah(total)+"?")){
+saldo-=total;
+document.getElementById("saldo").innerText=rupiah(saldo);
+alert("Pesanan berhasil dibuat!");
+cart=[];
+renderCart();
+}
+}
+tampil();
+</script>
+</body>
+</html>
